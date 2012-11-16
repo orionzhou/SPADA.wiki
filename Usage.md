@@ -1,3 +1,12 @@
+## Configuration
+A sample configuration file (*conf.txt*) has been provided in the program directory, you need to specify the paths of installed packages, and in particular, the following variables:
+ * `SPADA_SOURCE`: the path of the source code directory
+ * `SPADA_DATA`: data directory for input and output files
+ * `SPADA_PROFILE`: the directory containing profile alignments and HMM files, default value: `${SPADA_DATA}/profile` - need to copy `${SPADA_SOURCE}/profile` if using the pre-built alignments in the source directory
+ * `SPADA_ORG`: which organism to run (required), can be overwritten by command line argument `--org` (e.g., '`--org Athaliana`)
+ * `SPADA_FAS`: genome sequence file in FASTA format (required, default value:  `${SPADA_DATA}/${SPADA_ORG}/01_genome/01_refseq.fa`), can be overwritten by command line argument `--fas` (e.g., `--fas test/01_refseq.fa`)
+ * `SPADA_GFF`: annotation file in GFF3 format (optional, default value: `${SPADA_DATA}/${SPADA_ORG}/01_genome/51_gene.gff`), can be overwritten by command line argument `--gff` (e.g., `--gff test/51_gene.gff`)
+
 ## Preparing search HMM profiles
 HMMs for all plant CRPs are included in the package (located in _${SPADA_SOURCE}/profile_), just copy the entire directory to `${SPADA_PROFILE}` if you are only interested in the pre-built HMMs:
 
