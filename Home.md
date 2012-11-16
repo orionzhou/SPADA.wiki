@@ -35,6 +35,7 @@ SPADA is dependent on a list of open source packages:
 
 ## Instructions on package installation
 We will first create a folder for SPADA packages:
+
     $ pwd
     /home/msi/zhoup
     $ mkdir spada_soft
