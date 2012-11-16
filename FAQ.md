@@ -10,7 +10,7 @@ If the error persists, please post to our [Google Group](https://groups.google.c
 A simple way is to rename your _conf.txt_ and update again, e.g.:
 
     mv conf.txt conf.txt.bak
-    svn update
+    git pull
  
 A new _conf.txt_ will be created, then you can manually edit this file using information from the old _conf.txt.bak_.
 
@@ -32,5 +32,6 @@ Do this:
     sed 's/getline/getline_new/' sqio.c.bak  > sqio.c
 
 Then:
+
     cd ..
     make all
