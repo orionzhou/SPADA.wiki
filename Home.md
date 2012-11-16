@@ -1,3 +1,5 @@
+Welcome to the SPADA wiki!
+
 # Introduction
 SPADA is a computational pipeline that, provided a multiple sequence alignment for an interested gene/protein family, identifies all members of this family in a target genome sequence. This pipeline comes with manually-curated protein sequence alignments for all Cysteine-Rich Peptides family in plant genomes.
 
@@ -7,7 +9,7 @@ On the other hand, SPADA can also be used to work with alignments of any protein
 ## Dependencies
 SPADA is dependent on a list of open source packages:
  * Required packages
-   * HMMER v3.0 http://hmmer.janelia.org
+   * HMMER v3.0 <http://hmmer.janelia.org>
    * ClustalO v1.1.0 http://www.clustal.org/omega/
    * Augustus v2.6.1 http://bioinf.uni-greifswald.de/augustus/
    * SignalP v4.0 http://www.cbs.dtu.dk/services/SignalP/versions.php
