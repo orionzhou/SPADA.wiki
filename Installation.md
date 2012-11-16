@@ -24,55 +24,53 @@ SPADA is dependent on a list of open source packages:
    * GeneID v1.4.4 http://genome.crg.es/software/geneid/index.html#code
 
 ## Instructions on package installation
-We will first create a folder for SPADA packages:
+We will first create a folder for the required packages:
 
-    $ pwd
-    /home/msi/zhoup
-    $ mkdir spada_soft
-    $ cd spada_soft
+    mkdir /home/msi/zhoup/spada_soft
+    cd /home/msi/zhoup/spada_soft
 
 ### HMMER
 
+    cd /home/msi/zhoup/spada_soft
     wget http://selab.janelia.org/software/hmmer3/3.0/hmmer-3.0-linux-intel-x86_64.tar.gz 
     tar xzf hmmer-3.0-linux-intel-x86_64.tar.gz
     cd hmmer-3.0-linux-intel-x86_64
     ./configure --prefix=/home/msi/zhoup/spada_soft/hmmer
     make
     make install
-    cd ../
 
 Set the `HMMER` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/hmmer`.
 
 ### ClustalO
 ClustalO is dependent on [argtable2](http://argtable.sourceforge.net/), so we need to install this package first:
 
+    cd /home/msi/zhoup/spada_soft
     wget http://prdownloads.sourceforge.net/argtable/argtable2-13.tar.gz
     tar xzf argtable2-13.tar.gz
     cd argtable2-13
     ./configure --prefix=/home/msi/zhoup/spada_soft/argtable
     make
     make install
-    cd ../
 
 Next, we can proceed to install ClustalO:
 
+    cd /home/msi/zhoup/spada_soft
     wget http://www.clustal.org/omega/clustal-omega-1.1.0.tar.gz
     tar xzf clustal-omega-1.1.0.tar.gz
     cd clustal-omega-1.1.0
     ./configure CFLAGS='-I/home/msi/zhoup/spada_soft/argtable/include' LDFLAGS='-L/home/msi/zhoup/spada_soft/argtable/lib' --prefix=/home/msi/zhoup/spada_soft/clustalo
     make
     make install
-    cd ../
 
 Finally, set the `ClustalO` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/clustalo`.
 
 ### Augustus
 
+    cd /home/msi/zhoup/spada_soft
     wget http://bioinf.uni-greifswald.de/augustus/binaries/augustus.2.6.tar.gz
     tar xzf augustus.2.6.tar.gz
     cd augustus
     make
-    cd ../
 
 Finally, set the `Augustus` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/augustus`.
 
@@ -91,11 +89,9 @@ change to:
 
 Finally, set the `SignalP` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/signalp-4.0`.
 
-    cd ../
-
-
 ### GeneWise
 
+    cd /home/msi/zhoup/spada_soft
     wget ftp://ftp.ebi.ac.uk/pub/software/unix/wise2/wise2.2.0.tar.gz
     tar xzf wise2.2.0.tar.gz
     cd wise2.2.0
@@ -106,23 +102,65 @@ Finally, set the `SignalP` variable in SPADA configuration file to `/home/msi/zh
 
     make all
     mv bin ../
-    cd ../../
 
 Finally, set the `GeneWise` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/wise2.2.0`.
 
 ### SplicePredictor
 
+    cd /home/msi/zhoup/spada_soft
     tar xzf GeneSeqer-10-8-08.tar.gz
     cd GENESEQER/src
     make linux
-    cd ../../
 
 Finally, set the `SplicePredictor` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/GENESEQER`.
 
 ### trimAl
+
+    cd /home/msi/zhoup/spada_soft
+    git clone git://github.com/scapella/trimal.git trimal
+    cd trimal/source
+    make
+    mkdir ../bin
+    cp trimal readal statal ../bin
+
+Finally, set the `trimAl` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/trimal`.
+
 ### GeneMark.hmm
+Go to the GeneMark website and fill the registration forms, download and extract the package to `/home/msi/zhoup/spada_soft`, also put the license file in this directory.
+
+    cd /home/msi/zhoup/spada_soft
+    tar xzf genemark_hmm_euk.linux_64.tar.gz
+    cd genemark_hmm_euk.linux_64
+
+  Finally, set the `GeneMark` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/genemark_hmm_euk.linux_64`.
+
 ### GlimmerHMM
+
+    cd /home/msi/zhoup/sada_soft
+    wget ftp://ftp.cbcb.umd.edu/pub/software/glimmerhmm/GlimmerHMM-3.0.1.tar.gz
+    tar xzf GlimmerHMM-3.0.1.tar.gz
+    cd GlimmerHMM
+    cp glimmerhmm ../bin
+
+Finally, set the `GlimmerHMM` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/GlimmerHMM`.
+
 ### GeneID
 
+    cd /home/msi/zhoup/spada_soft
+    wget ftp://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz
+    cd geneid
+    make
+
+Finally, set the `geneid` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/geneid`.
+
 ## Installing SPADA
+SPADA is hosted in GitHub and can be checked out:
+
+    cd /home/msi/zhoup/spada_soft
+    git clone https://github.com/orionzhou/SPADA.git spada
+
+To pull the latest changes in the source code
+
+    cd /home/msi/zhoup/spada_soft/spada
+    git pull
 

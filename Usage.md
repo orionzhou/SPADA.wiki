@@ -1,0 +1,47 @@
+## Preparing search HMM profiles
+HMMs for all plant CRPs are included in the package (located in _${SPADA_SOURCE}/profile_), just copy the entire directory to `${SPADA_PROFILE}` if you are only interested in the pre-built HMMs:
+
+mkdir -p ${SPADA_PROFILE}
+cp -r ${SPADA_SOURCE}/profile/* ${SPADA_PROFILE}
+
+If you have your own multiple sequence alignments of interest, just copy them (in clustalw format) to directory _${SPADA_PROFILE}/11_aln_), then run the profile-building script:
+
+cd spada
+perl build_profile.pl --cfg conf.txt
+
+This will rebuild an HMM profile (overwriting existing ones) for each alignment file in _${SPADA_PROFILE}/11_aln_. New HMMs will be in _${SPADA_PROFILE}/15_hmm_, the merged HMM is _${SPADA_PROFILE}/21_all.hmm_.
+
+Note that you need to have trimAl installed in order to run `build_profile.pl`.
+
+## Prepare genome sequence and annotation files
+To run the pipeline we first need a genome sequence file in FASTA format and an annotation file in GFF3 format (optional). 
+
+If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN]), you should first run a script to replace those characters with 'N's:
+
+    cd /home/msi/zhoup/spada_soft/spada
+    perl validate_dna_seq.pl PATH_ORIGINAL_FASTA -o PATH_VALIDATED_FASTA
+
+Two test files are included in the source code distribution:
+ * _${SPADA_SOURCE}/test/01_refseq.fa_
+ * _${SPADA_SOURCE}/test/51_gene.gff_
+
+You can also manually download the two files for a given plant species from [phytozome](ftp://ftp.jgi-psf.org/pub/JGI_data/phytozome/v8.0/) or other websites.
+
+Set the `SPADA_FAS` (and `SPADA_GFF`, which is optional) variable(s) in *conf.txt*, or specify them using command line arguments `--fas` and `--gff`. E-value cutoff (default: 0.001) could be overridden using the `--evalue` argument.
+
+## Run the pipeline
+Go to the source code directory and run the program using test data:
+
+    cd /home/msi/zhoup/spada_soft/spada
+    perl spada.pl --cfg conf.txt --org test --fas test/01_refseq.fa --gff test/51_gene.gff
+
+## Output
+ * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/61_final.gff_: gene model prediction file in GFF3 format
+ * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/61_final.tbl_: TAB-delimited gene model prediction file, columns include *id*, *family*, *chr*, *start*, *end*, *strand* and *sequence*.
+ * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/91_compare.tbl_: comparison table comparing the predicted models with existing gene annotation (_${SPADA_GFF}_), with the following fields:
+  * *id*: query gene id
+  * *gene*: hit gene id
+  * *tag*: 1 (query and hit are exactly the same), 2 (partial overlap between query and hit model, same reading frame), 7 (partial overlap between query and hit model, different reading frame), 8 (no overlap between query and hit in their CDS regions), 9 (no overlap between query and hit - i.e., cannot find a hit model overlapping with the query)
+  * *lenO* / *len1* / *len2*: overlapping / query-specific / hit-specific length
+ * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/81_aln/_: directory containing multiple sequence alignment of predicted models for each family
+
