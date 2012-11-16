@@ -30,7 +30,7 @@ SPADA is dependent on a list of open source packages:
    * GlimmerHMM v3.0.1 http://www.cbcb.umd.edu/software/GlimmerHMM/
    * GeneID v1.4.4 http://genome.crg.es/software/geneid/index.html#code
 
-[back to top](Home#Introduction)
+[back to top](Introduction)
 
 ## Instructions on package installation
 
