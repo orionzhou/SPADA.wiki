@@ -1,6 +1,6 @@
 Welcome to the SPADA wiki!
-
-# <a name="Introduction" /> Introduction
+<a name="top" />
+# Introduction
 SPADA is a computational pipeline that, provided a multiple sequence alignment for an interested gene/protein family, identifies all members of this family in a target genome sequence. This pipeline comes with manually-curated protein sequence alignments for all Cysteine-Rich Peptides family in plant genomes.
 
 On the other hand, SPADA can also be used to work with alignments of any protein family. Technically, this pipeline is a general homology-based gene finder program with specifically enhanced power in detecting and identifying the gene structure for single- or two-exon proteins with a leading signal peptide.
@@ -30,7 +30,7 @@ SPADA is dependent on a list of open source packages:
    * GlimmerHMM v3.0.1 http://www.cbcb.umd.edu/software/GlimmerHMM/
    * GeneID v1.4.4 http://genome.crg.es/software/geneid/index.html#code
 
-[back to top](#Introduction)
+[back to top](#top)
 
 ## Instructions on package installation
 
