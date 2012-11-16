@@ -1,4 +1,3 @@
-
 ## Dependencies
 SPADA is dependent on a list of open source packages:
  * Required packages
@@ -7,7 +6,7 @@ SPADA is dependent on a list of open source packages:
    * Augustus v2.6.1 http://bioinf.uni-greifswald.de/augustus/
    * SignalP v4.0 http://www.cbs.dtu.dk/services/SignalP/versions.php
    * GeneWise http://www.ebi.ac.uk/Tools/Wise2/
-   * SplicePredictor 2010.08.08 http://deepc2.psi.iastate.edu/cgi-bin/sp.cgi
+   * SplicePredictor 2012.8.16 http://brendelgroup.org/bioinformatics2go/SplicePredictor.php 
  * Required perl modules
    * Bioperl
    * Log::Log4perl
@@ -39,7 +38,7 @@ We will first create a folder for the required packages:
     make
     make install
 
-Set the `HMMER` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/hmmer`.
+Finally, set the `HMMER` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/hmmer`.
 
 ### ClustalO
 ClustalO is dependent on [argtable2](http://argtable.sourceforge.net/), so we need to install this package first:
@@ -108,7 +107,8 @@ Finally, set the `GeneWise` variable in SPADA configuration file to `/home/msi/z
 ### SplicePredictor
 
     cd /home/msi/zhoup/spada_soft
-    tar xzf GeneSeqer-10-8-08.tar.gz
+    wget http://www.brendelgroup.org/bioinformatics2go/Download/GeneSeqer-8-16-2012.tar.gz
+    tar xzf GeneSeqer-8-16-2012.tar.gz
     cd GENESEQER/src
     make linux
 
@@ -132,14 +132,15 @@ Go to the GeneMark website and fill the registration forms, download and extract
     tar xzf genemark_hmm_euk.linux_64.tar.gz
     cd genemark_hmm_euk.linux_64
 
-  Finally, set the `GeneMark` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/genemark_hmm_euk.linux_64`.
+Finally, set the `GeneMark` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/genemark_hmm_euk.linux_64`.
 
 ### GlimmerHMM
 
     cd /home/msi/zhoup/sada_soft
     wget ftp://ftp.cbcb.umd.edu/pub/software/glimmerhmm/GlimmerHMM-3.0.1.tar.gz
     tar xzf GlimmerHMM-3.0.1.tar.gz
-    cd GlimmerHMM
+    cd GlimmerHMM/sources
+    make
     cp glimmerhmm ../bin
 
 Finally, set the `GlimmerHMM` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/GlimmerHMM`.
@@ -148,18 +149,19 @@ Finally, set the `GlimmerHMM` variable in SPADA configuration file to `/home/msi
 
     cd /home/msi/zhoup/spada_soft
     wget ftp://genome.crg.es/pub/software/geneid/geneid_v1.4.4.Jan_13_2011.tar.gz
+    tar xzf geneid_v1.4.4.Jan_13_2011.tar.gz
     cd geneid
     make
 
 Finally, set the `geneid` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/geneid`.
 
 ## Installing SPADA
-SPADA is hosted in GitHub and can be checked out:
+SPADA is hosted in GitHub and can be checked out using `git`:
 
     cd /home/msi/zhoup/spada_soft
     git clone https://github.com/orionzhou/SPADA.git spada
 
-To pull the latest changes in the source code
+To pull the latest changes in the source code:
 
     cd /home/msi/zhoup/spada_soft/spada
     git pull
