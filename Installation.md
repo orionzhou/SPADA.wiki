@@ -39,14 +39,86 @@ We will first create a folder for SPADA packages:
     ./configure --prefix=/home/msi/zhoup/spada_soft/hmmer
     make
     make install
+    cd ../
 
 Set the `HMMER` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/hmmer`.
 
 ### ClustalO
+ClustalO is dependent on [argtable2](http://argtable.sourceforge.net/), so we need to install this package first:
+
+    wget http://prdownloads.sourceforge.net/argtable/argtable2-13.tar.gz
+    tar xzf argtable2-13.tar.gz
+    cd argtable2-13
+    ./configure --prefix=/home/msi/zhoup/spada_soft/argtable
+    make
+    make install
+    cd ../
+
+Next, we can proceed to install ClustalO:
+
+    wget http://www.clustal.org/omega/clustal-omega-1.1.0.tar.gz
+    tar xzf clustal-omega-1.1.0.tar.gz
+    cd clustal-omega-1.1.0
+    ./configure CFLAGS='-I/home/msi/zhoup/spada_soft/argtable/include' LDFLAGS='-L/home/msi/zhoup/spada_soft/argtable/lib' --prefix=/home/msi/zhoup/spada_soft/clustalo
+    make
+    make install
+    cd ../
+
+Finally, set the `ClustalO` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/clustalo`.
+
 ### Augustus
+
+    wget http://bioinf.uni-greifswald.de/augustus/binaries/augustus.2.6.tar.gz
+    tar xzf augustus.2.6.tar.gz
+    cd augustus
+    make
+    cd ../
+
+Finally, set the `Augustus` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/augustus`.
+
 ### SignalP
+The SignalP (v4.0) package will be sent to you in email after online registration. Suppose the package has been extracted to `spada_soft/signalp-4.0` and licence file placed under the package directory.
+
+    cd /home/msi/zhoup/spada_soft/signalp-4.0
+
+No need to compile since SignalP is written in Perl, but you do need to change an environmental variable: just open the "signalp" file using VI or any text editor, and edit the value in line 13 to reflect the actual path of SignalP:
+
+    13     $ENV{SIGNALP} = '/usr/cbs/bio/src/signalp-4.0';
+
+change to:
+
+    13     $ENV{SIGNALP} = '/home/msi/zhoup/spada_soft/signalp-4.0';
+
+Finally, set the `SignalP` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/signalp-4.0`.
+
+    cd ../
+
+
 ### GeneWise
+
+    wget ftp://ftp.ebi.ac.uk/pub/software/unix/wise2/wise2.2.0.tar.gz
+    tar xzf wise2.2.0.tar.gz
+    cd wise2.2.0
+
+    cd src
+    mv HMMer2/sqio.c HMMer2/sqio.c.bak
+    sed 's/getline/getline_new/' HMMer2/sqio.c.bak > HMMer2/sqio.c
+
+    make all
+    mv bin ../
+    cd ../../
+
+Finally, set the `GeneWise` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/wise2.2.0`.
+
 ### SplicePredictor
+
+    tar xzf GeneSeqer-10-8-08.tar.gz
+    cd GENESEQER/src
+    make linux
+    cd ../../
+
+Finally, set the `SplicePredictor` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/GENESEQER`.
+
 ### trimAl
 ### GeneMark.hmm
 ### GlimmerHMM
