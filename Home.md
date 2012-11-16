@@ -4,7 +4,7 @@ SPADA is a computational pipeline that, provided a multiple sequence alignment f
 
 On the other hand, SPADA can also be used to work with alignments of any protein family. Technically, this pipeline is a general homology-based gene finder program with specifically enhanced power in detecting and identifying the gene structure for single- or two-exon proteins with a leading signal peptide.
 
-To install the software package, please follow the instructions on the [Installation](Installation) page.
+To install the software package, please follow the instructions on the [Installation](wiki-Installation) page.
 
 The [Configuration][Configuration] page explains the parameter settings before running the program, and the [Running](Running) page contains program usage information.
 
