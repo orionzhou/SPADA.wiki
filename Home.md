@@ -27,7 +27,9 @@ SPADA is dependent on a list of open source packages:
    * GeneMark.hmm for eukaryotic http://exon.gatech.edu
    * GlimmerHMM v3.0.1 http://www.cbcb.umd.edu/software/GlimmerHMM/
    * GeneID v1.4.4 http://genome.crg.es/software/geneid/index.html#code
-[back to top][Introduction]
+
+[back to top][Home#Introduction]
+
 ## Instructions on package installation
 
 
