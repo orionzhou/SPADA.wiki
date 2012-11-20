@@ -25,18 +25,23 @@ Note that you need to have trimAl installed in order to run _build_profile.pl_.
 ## Prepare genome sequence and annotation files
 To run the pipeline we first need a genome sequence file in FASTA format and an annotation file in GFF3 format (optional). 
 
-If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN]), you should first run a script to replace those characters with 'N's:
-
-    cd /home/msi/zhoup/spada_soft/spada
-    perl validate_dna_seq.pl PATH_ORIGINAL_FASTA -o PATH_VALIDATED_FASTA
-
 Two test files are included in the source code distribution:
  * _${SPADA_SOURCE}/test/01_refseq.fa_
  * _${SPADA_SOURCE}/test/51_gene.gff_
 
-You can also manually download the two files for a given plant species from [phytozome](ftp://ftp.jgi-psf.org/pub/JGI_data/phytozome/v8.0/) or other websites.
+You can also manually download these files for a given plant genome from [phytozome](ftp://ftp.jgi-psf.org/pub/JGI_data/phytozome/v8.0/) or other websites.
 
-Set the `SPADA_FAS` (and `SPADA_GFF`, which is optional) variable(s) in *conf.txt*, or specify them using command line arguments `--fas` and `--gff`. E-value cutoff (default: 0.001) could be overridden using the `--evalue` argument.
+If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN]), you should first run the script *validate_dna_seq.pl* (included in the source code distribution), which replaces all non-standard DNA characters with 'N's:
+
+    cd /home/msi/zhoup/spada_soft/spada
+    perl validate_dna_seq.pl PATH_ORIGINAL_FASTA -o PATH_VALIDATED_FASTA
+
+If your annotation file are not in standard GFF3 format, you should run the script *formatGff.pl* (also included in the source code distribution) to convert it into SPADA-acceptable GFF3 format:
+
+    cd /home/msi/zhoup/spada_soft/spada
+    perl formatGff.pl --opt phytozome -i PATH_PHYTOZOME_GFF3 -o PATH_OUT_GFF3
+
+Finally, set the `SPADA_FAS` (and `SPADA_GFF`, which is optional) variable(s) in *conf.txt*, or specify them using command line arguments `--fas` and `--gff`. E-value cutoff (default: 0.001) could be overridden using the `--evalue` argument.
 
 ## Run the pipeline
 Go to the source code directory and run the program using test data:
