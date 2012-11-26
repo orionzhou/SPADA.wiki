@@ -166,4 +166,4 @@ To pull the latest changes in the source code:
     cd /home/msi/zhoup/spada_soft/spada
     git pull
 
-Now you can read the [Usage][wiki/Usage] page.
+Now you can read the [Usage](wiki/Usage) page.
