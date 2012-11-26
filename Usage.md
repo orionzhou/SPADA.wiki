@@ -13,7 +13,15 @@ HMMs for all plant CRPs are included in the package (located in _${SPADA_SOURCE}
     mkdir -p ${SPADA_PROFILE}
     cp -r ${SPADA_SOURCE}/profile/* ${SPADA_PROFILE}
 
-If you have your own multiple sequence alignments of interest, just copy them (in clustalw format) to directory _${SPADA_PROFILE}/11_aln_), then run the profile-building script:
+SPADA also works with your own alignments of interest. To use this functionality, you need to prepare one or more multiple sequence alignment files in [ALN/ClustalW format](http://www.ebi.ac.uk/2can/tutorials/formats.html#aln). Specifically, the first line of the file must look like
+
+    CLUSTAL W (1.82) multiple sequence alignment
+
+or
+
+    CLUSTAL O(1.1.0) multiple sequence alignment
+
+Copy the alignment files to directory _${SPADA_PROFILE}/11_aln_), then run the profile-building script:
 
     cd /home/msi/zhoup/spada_soft/spada
     perl build_profile.pl --cfg conf.txt
