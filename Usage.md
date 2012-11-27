@@ -24,7 +24,7 @@ or
 Copy the alignment files to directory _${SPADA_PROFILE}/11_aln_), then run the profile-building script:
 
     cd /home/msi/zhoup/spada_soft/spada
-    perl build_profile.pl --cfg conf.txt
+    perl build_profile.pl --cfg cfg.crp.txt
 
 This will rebuild an HMM profile (overwriting existing ones) for each alignment file in _${SPADA_PROFILE}/11_aln_. New HMMs will be in _${SPADA_PROFILE}/15_hmm_, the merged HMM is _${SPADA_PROFILE}/21_all.hmm_.
 
@@ -55,7 +55,7 @@ Finally, set the `SPADA_FAS` (and `SPADA_GFF`, which is optional) variable(s) in
 Go to the source code directory and run the program using test data:
 
     cd /home/msi/zhoup/spada_soft/spada
-    perl spada.pl --cfg conf.txt --org test --fas test/01_refseq.fa --gff test/51_gene.gff
+    perl spada.pl --cfg cfg.crp.txt --org test --fas test/01_refseq.fa --gff test/51_gene.gff
 
 ## Output
  * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/61_final.gff_: gene model prediction file in GFF3 format
