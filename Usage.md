@@ -5,9 +5,9 @@ A sample configuration file **conf.txt** has been provided in the program direct
 
    * can be overridden by command line argument `--dir`
  * `SPADA_HMM_DIR`: directory containing profile alignments and HMM files
-   * can be overridden by command line argument `--dir`
-   * If you are using pre-built CRP profiles, set this to ${SPADA_SRC_DIR}/hmm.crp; 
-   * If you have just built your own profiles by running `build_profile.pl`, then set this to the new (output) directory.
+   * can be overridden by command line argument `--hmm`
+   * If you are using pre-built CRP profiles, set this to `${SPADA_SRC_DIR}/hmm.crp`; 
+   * If you have just built your own profiles by running `build_profile.pl`, set this to the new (output) directory.
  * `SPADA_FAS`: genome sequence (FASTA) file
    * can be overridden by command line argument `--fas` (e.g., `--fas test/01_refseq.fa`)
  * `SPADA_GFF`: gene annotation file in GFF3 format (optional)
@@ -24,7 +24,7 @@ A sample configuration file **conf.txt** has been provided in the program direct
 ## Preparing search HMM profiles
 
 ### Using pre-built CRP profiles
-HMMs for all plant CRPs are included in the package (located in _${SPADA_SRC_DIR}/hmm.crp_): just change the `${SPADA_HMM_DIR}` variable in SPADA config file to point to this directory.
+HMMs for all plant CRPs are included in the package (located in `${SPADA_SRC_DIR}/hmm.crp`): just set the `${SPADA_HMM_DIR}` variable in SPADA config file to point to this directory.
 
 ### Building your own profile alignments
 SPADA also works with your own alignments of interest. To use this functionality, you need to prepare one or more multiple sequence alignment files in [ALN/ClustalW format](http://www.ebi.ac.uk/2can/tutorials/formats.html#aln). Specifically, the first line of the file must look like
@@ -35,12 +35,12 @@ or
 
     CLUSTAL O(1.1.0) multiple sequence alignment
 
-Suppose you have these ALN files in directory _${DIR_ALN}_, and want the script to generate output files in _${SPADA_HMM_DIR}_, you can run the profile-building script:
+Suppose you have these ALN files in directory _${DIR_ALN}_, and want the script to generate output files in `${SPADA_HMM_DIR}`, you can run the profile-building script:
 
     cd /home/msi/zhoup/spada_soft/spada
     perl build_profile.pl --aln ${DIR_ALN} --hmm ${SPADA_HMM_DIR} --cfg cfg.txt
 
-This will build a new HMM profile for each alignment file in _${DIR_ALN}_, the resulting HMMs will be found in `${SPADA_HMM_DIR}/15_hmm`, and a merged HMM is `${SPADA_HMM_DIR}/21_all.hmm`.
+This will build a new HMM profile for each alignment file in `${DIR_ALN}`, the resulting HMMs will be found in `${SPADA_HMM_DIR}/15_hmm`, and a merged HMM is `${SPADA_HMM_DIR}/21_all.hmm`.
 
 Note that you need to have `trimAl`, `ClustalO` and `HMMER` installed in order to run `build_profile.pl`.
 
@@ -72,12 +72,11 @@ Go to the source code directory and run the program using test data:
     perl spada.pl --cfg cfg.crp.txt --org test --fas test/01_refseq.fa --gff test/51_gene.gff
 
 ## Output
- * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/61_final.gff_: gene model prediction file in GFF3 format
- * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/61_final.tbl_: TAB-delimited gene model prediction file, columns include *id*, *family*, *chr*, *start*, *end*, *strand* and *sequence*.
- * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/91_compare.tbl_: comparison table comparing the predicted models with existing gene annotation (_${SPADA_GFF}_), with the following fields:
-  * `id`: query gene id
-  * `gene`: hit gene id
-  * `tag`: 1 (query and hit are exactly the same), 2 (partial overlap between query and hit model, same reading frame), 7 (partial overlap between query and hit model, different reading frame), 8 (no overlap between query and hit in their CDS regions), 9 (no overlap between query and hit - i.e., cannot find a hit model overlapping with the query)
-  * `lenO` / `len1` / `len2`: overlapping / query-specific / hit-specific length
- * _${SPADA_DATA}/${SPADA_ORG}/31_model_SPADA/81_aln/_: directory containing multiple sequence alignment of predicted models for each family
-
+ * `${SPADA_OUT_DIR}/31_model_evaluation/61_final.gff`: gene model prediction file in GFF3 format
+ * `${SPADA_OUT_DIR}/31_model_evaluation/61_final.tbl`: TAB-delimited gene model prediction file, columns include `id`, `family`, `chr`, `beg`, `end`, `strand` and `sequence`.
+ * `${SPADA_OUT_DIR}/31_model_evaluation/91_compare.tbl`: comparison table comparing the predicted models with existing gene annotation (1${SPADA_GFF}1), with the following fields:
+   * `id`: query gene id
+   * `gene`: hit gene id
+   * `tag`: 1 (query and hit are exactly the same), 2 (partial overlap between query and hit model, same reading frame), 7 (partial overlap between query and hit model, different reading frame), 8 (no overlap between query and hit in their CDS regions), 9 (no overlap between query and hit - i.e., cannot find a hit model overlapping with the query)
+   * `lenO` / `len1` / `len2`: overlapping / query-specific / hit-specific length
+ * `${SPADA_OUT_DIR}/31_model_evaluation/81_aln/`: directory containing multiple sequence alignment of predicted models for each family
