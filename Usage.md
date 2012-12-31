@@ -1,18 +1,31 @@
 ## Configuration
 A sample configuration file **conf.txt** has been provided in the program directory, you need to specify the paths of installed packages, and in particular, the following variables:
- * `SPADA_SOURCE`: the path of the source code directory
- * `SPADA_DATA`: data directory for input and output files
- * `SPADA_PROFILE`: the directory containing profile alignments and HMM files, default value: `${SPADA_DATA}/profile` - need to copy `${SPADA_SOURCE}/profile` if using the pre-built alignments in the source directory
- * `SPADA_ORG`: organism name (required), defines the sub-directory under `SPADA_DATA`. Can be overwritten by command line argument `--org` (e.g., `--org Athaliana`)
- * `SPADA_FAS`: genome sequence file in FASTA format (required, default value:  `${SPADA_DATA}/${SPADA_ORG}/01_genome/01_refseq.fa`), can be overwritten by command line argument `--fas` (e.g., `--fas test/01_refseq.fa`)
- * `SPADA_GFF`: annotation file in GFF3 format (optional, default value: `${SPADA_DATA}/${SPADA_ORG}/01_genome/51_gene.gff`), can be overwritten by command line argument `--gff` (e.g., `--gff test/51_gene.gff`)
+ * `SPADA_SRC_DIR`: SPADA source code directory
+ * `SPADA_OUT_DIR`: SPADA output directory
+  ** can be overridden by command line argument `--dir`
+ * `SPADA_HMM_DIR`: directory containing profile alignments and HMM files
+  ** can be overridden by command line argument `--dir`
+  ** If you are using pre-built CRP profiles, set this to ${SPADA_SRC_DIR}/hmm.crp; 
+  ** If you have just built your own profiles by running `build_profile.pl`, then set this to the new (output) directory.
+ * `SPADA_FAS`: genome sequence (FASTA) file
+  ** can be overridden by command line argument `--fas` (e.g., `--fas test/01_refseq.fa`)
+ * `SPADA_GFF`: gene annotation file in GFF3 format (optional)
+  ** can be overridden by command line argument `--gff` (e.g., `--gff test/51_gene.gff`)
+ * `SPADA_ORG`: organism to run, this tells `GeneMark`/`GlimmerHMM`/`GeneID` which `*.mod`/`training dir`/`*.param` file to use
+  ** default: Athaliana
+  ** can be overridden by command line argument `--org` (e.g., `--org Mtruncatula`)
+ * `evalue`: E-value threshold
+  ** default: 0.001
+  ** can be overridden by `--evalue` command line argument (e.g., `--evlaue 0.01`)
+ * `method`: gene prediction programs to run, seperated by semicolon(;)
+  ** default: Augustus_evidence;GeneWise_SplicePredictor
 
 ## Preparing search HMM profiles
-HMMs for all plant CRPs are included in the package (located in _${SPADA_SOURCE}/profile_), just copy the entire directory to `${SPADA_PROFILE}` if you are only interested in the pre-built HMMs:
 
-    mkdir -p ${SPADA_PROFILE}
-    cp -r ${SPADA_SOURCE}/profile/* ${SPADA_PROFILE}
+### Using pre-built CRP profiles
+HMMs for all plant CRPs are included in the package (located in _${SPADA_SRC_DIR}/hmm.crp_): just change the `${SPADA_HMM_DIR}` variable in SPADA config file to point to this directory.
 
+### Building your own profile alignments
 SPADA also works with your own alignments of interest. To use this functionality, you need to prepare one or more multiple sequence alignment files in [ALN/ClustalW format](http://www.ebi.ac.uk/2can/tutorials/formats.html#aln). Specifically, the first line of the file must look like
 
     CLUSTAL W (1.82) multiple sequence alignment
@@ -21,21 +34,21 @@ or
 
     CLUSTAL O(1.1.0) multiple sequence alignment
 
-Copy the alignment files to directory _${SPADA_PROFILE}/11_aln_), then run the profile-building script:
+Suppose you have these ALN files in directory _${DIR_ALN}_, and want the script to generate output files in _${SPADA_HMM_DIR}_, you can run the profile-building script:
 
     cd /home/msi/zhoup/spada_soft/spada
-    perl build_profile.pl --cfg cfg.crp.txt
+    perl build_profile.pl --aln ${DIR_ALN} --hmm ${SPADA_HMM_DIR} --cfg cfg.txt
 
-This will rebuild an HMM profile (overwriting existing ones) for each alignment file in _${SPADA_PROFILE}/11_aln_. New HMMs will be in _${SPADA_PROFILE}/15_hmm_, the merged HMM is _${SPADA_PROFILE}/21_all.hmm_.
+This will build a new HMM profile for each alignment file in _${DIR_ALN}_, the resulting HMMs will be found in `${SPADA_HMM_DIR}/15_hmm`, and a merged HMM is `${SPADA_HMM_DIR}/21_all.hmm`.
 
-Note that you need to have trimAl installed in order to run _build_profile.pl_.
+Note that you need to have `trimAl`, `ClustalO` and `HMMER` installed in order to run `build_profile.pl`.
 
 ## Prepare genome sequence and annotation files
 To run the pipeline we first need a genome sequence file in FASTA format and an annotation file in GFF3 format (optional). 
 
 Two test files are included in the source code distribution:
- * _${SPADA_SOURCE}/test/01_refseq.fa_
- * _${SPADA_SOURCE}/test/51_gene.gff_
+ * `${SPADA_SRC_DIR}/test/01_refseq.fa`
+ * `${SPADA_SRC_DIR}/test/51_gene.gff`
 
 You can also manually download these files for a given plant genome from [phytozome](ftp://ftp.jgi-psf.org/pub/JGI_data/phytozome/v8.0/) or other websites.
 
@@ -44,7 +57,7 @@ If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN
     cd /home/msi/zhoup/spada_soft/spada
     perl validate_dna_seq.pl PATH_ORIGINAL_FASTA -o PATH_VALIDATED_FASTA
 
-If your annotation file are not in standard GFF3 format, you should run the script *formatGff.pl* (also included in the source code distribution) to convert it into SPADA-acceptable GFF3 format:
+If your annotation file are not in standard GFF3 format, you should run the script `formatGff.pl` to convert it into SPADA-acceptable GFF3 format:
 
     cd /home/msi/zhoup/spada_soft/spada
     perl formatGff.pl --opt phytozome -i PATH_PHYTOZOME_GFF3 -o PATH_OUT_GFF3
