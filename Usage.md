@@ -13,13 +13,13 @@ A sample configuration file **conf.txt** has been provided in the program direct
  * `SPADA_GFF`: gene annotation file in GFF3 format (optional)
   ** can be overridden by command line argument `--gff` (e.g., `--gff test/51_gene.gff`)
  * `SPADA_ORG`: organism to run, this tells `GeneMark`/`GlimmerHMM`/`GeneID` which `*.mod`/`training dir`/`*.param` file to use
-   * default: Athaliana
+   * default: `Athaliana`
    * can be overridden by command line argument `--org` (e.g., `--org Mtruncatula`)
  * `evalue`: E-value threshold
-   * default: 0.001
+   * default: `0.001`
    * can be overridden by `--evalue` command line argument (e.g., `--evlaue 0.01`)
  * `method`: gene prediction programs to run, seperated by semicolon(;)
-   * default: Augustus_evidence;GeneWise_SplicePredictor
+   * default: `Augustus_evidence;GeneWise_SplicePredictor`
 
 ## Preparing search HMM profiles
 
