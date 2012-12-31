@@ -2,7 +2,6 @@
 A sample configuration file **conf.txt** has been provided in the program directory, you need to specify the paths of installed packages, and in particular, the following variables:
  * `SPADA_SRC_DIR`: SPADA source code directory
  * `SPADA_OUT_DIR`: SPADA output directory
-
    * can be overridden by command line argument `--dir`
  * `SPADA_HMM_DIR`: directory containing profile alignments and HMM files
    * can be overridden by command line argument `--hmm`
