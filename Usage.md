@@ -1,24 +1,25 @@
 ## Configuration
 A sample configuration file **conf.txt** has been provided in the program directory, you need to specify the paths of installed packages, and in particular, the following variables:
- + `SPADA_SRC_DIR`: SPADA source code directory
- + `SPADA_OUT_DIR`: SPADA output directory
- ++ can be overridden by command line argument `--dir`
- + `SPADA_HMM_DIR`: directory containing profile alignments and HMM files
-  ** can be overridden by command line argument `--dir`
-  ** If you are using pre-built CRP profiles, set this to ${SPADA_SRC_DIR}/hmm.crp; 
-  ** If you have just built your own profiles by running `build_profile.pl`, then set this to the new (output) directory.
+ * `SPADA_SRC_DIR`: SPADA source code directory
+ * `SPADA_OUT_DIR`: SPADA output directory
+
+   * can be overridden by command line argument `--dir`
+ * `SPADA_HMM_DIR`: directory containing profile alignments and HMM files
+   * can be overridden by command line argument `--dir`
+   * If you are using pre-built CRP profiles, set this to ${SPADA_SRC_DIR}/hmm.crp; 
+   * If you have just built your own profiles by running `build_profile.pl`, then set this to the new (output) directory.
  * `SPADA_FAS`: genome sequence (FASTA) file
-  ** can be overridden by command line argument `--fas` (e.g., `--fas test/01_refseq.fa`)
+   * can be overridden by command line argument `--fas` (e.g., `--fas test/01_refseq.fa`)
  * `SPADA_GFF`: gene annotation file in GFF3 format (optional)
   ** can be overridden by command line argument `--gff` (e.g., `--gff test/51_gene.gff`)
  * `SPADA_ORG`: organism to run, this tells `GeneMark`/`GlimmerHMM`/`GeneID` which `*.mod`/`training dir`/`*.param` file to use
-  ** default: Athaliana
-  ** can be overridden by command line argument `--org` (e.g., `--org Mtruncatula`)
+   * default: Athaliana
+   * can be overridden by command line argument `--org` (e.g., `--org Mtruncatula`)
  * `evalue`: E-value threshold
-  ** default: 0.001
-  ** can be overridden by `--evalue` command line argument (e.g., `--evlaue 0.01`)
+   * default: 0.001
+   * can be overridden by `--evalue` command line argument (e.g., `--evlaue 0.01`)
  * `method`: gene prediction programs to run, seperated by semicolon(;)
-  ** default: Augustus_evidence;GeneWise_SplicePredictor
+   * default: Augustus_evidence;GeneWise_SplicePredictor
 
 ## Preparing search HMM profiles
 
