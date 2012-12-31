@@ -52,7 +52,7 @@ Two test files are included in the source code distribution:
 
 You can also manually download these files for a given plant genome from [phytozome](ftp://ftp.jgi-psf.org/pub/JGI_data/phytozome/v8.0/) or other websites.
 
-If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN]), you should first run the script *validate_dna_seq.pl* (included in the source code distribution), which replaces all non-standard DNA characters with 'N's:
+If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN]), you should first run the script `validate_dna_seq.pl` (included in the source code distribution), which replaces all non-standard DNA characters with 'N's:
 
     cd /home/msi/zhoup/spada_soft/spada
     perl validate_dna_seq.pl PATH_ORIGINAL_FASTA -o PATH_VALIDATED_FASTA
@@ -62,18 +62,18 @@ If your annotation file are not in standard GFF3 format, you should run the scri
     cd /home/msi/zhoup/spada_soft/spada
     perl formatGff.pl --opt phytozome -i PATH_PHYTOZOME_GFF3 -o PATH_OUT_GFF3
 
-Finally, set the `SPADA_FAS` (and `SPADA_GFF`, which is optional) variable(s) in *conf.txt*, or specify them using command line arguments `--fas` and `--gff`. E-value cutoff (default: 0.001) could be overridden using the `--evalue` argument.
+Finally, set the `SPADA_FAS` (and `SPADA_GFF`, which is optional) variable(s) in `conf.txt`, or specify them using command line arguments `--fas` and `--gff`. E-value cutoff (default: 0.001) could be overridden using the `--evalue` argument.
 
 ## Run the pipeline
 Go to the source code directory and run the program using test data:
 
     cd /home/msi/zhoup/spada_soft/spada
-    perl spada.pl --cfg cfg.crp.txt --org test --fas test/01_refseq.fa --gff test/51_gene.gff
+    perl spada.pl --cfg cfg.txt --fas test/01_refseq.fa --gff test/51_gene.gff --dir spada.crp.test --hmm hmm.crp
 
 ## Output
  * `${SPADA_OUT_DIR}/31_model_evaluation/61_final.gff`: gene model prediction file in GFF3 format
  * `${SPADA_OUT_DIR}/31_model_evaluation/61_final.tbl`: TAB-delimited gene model prediction file, columns include `id`, `family`, `chr`, `beg`, `end`, `strand` and `sequence`.
- * `${SPADA_OUT_DIR}/31_model_evaluation/91_compare.tbl`: comparison table comparing the predicted models with existing gene annotation (1${SPADA_GFF}1), with the following fields:
+ * `${SPADA_OUT_DIR}/31_model_evaluation/91_compare.tbl`: comparison table comparing the predicted models with existing gene annotation (`${SPADA_GFF}`), with the following fields:
    * `id`: query gene id
    * `gene`: hit gene id
    * `tag`: 1 (query and hit are exactly the same), 2 (partial overlap between query and hit model, same reading frame), 7 (partial overlap between query and hit model, different reading frame), 8 (no overlap between query and hit in their CDS regions), 9 (no overlap between query and hit - i.e., cannot find a hit model overlapping with the query)
