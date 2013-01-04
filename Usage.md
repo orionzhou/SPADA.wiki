@@ -69,8 +69,10 @@ Go to the source code directory and run the program using test data:
 
     cd /home/msi/zhoup/spada_soft/spada
     perl spada.pl --cfg cfg.txt \
-      --hmm hmm.crp --dir spada.crp.test \
-      --fas test/01_refseq.fa --gff test/51_gene.gff
+      --hmm hmm.crp \
+      --dir spada.crp.test \
+      --fas test/01_refseq.fa \
+      --gff test/51_gene.gff
 
 ## Output
  * `${SPADA_OUT_DIR}/31_model_evaluation/61_final.gff`: gene model prediction file in GFF3 format
