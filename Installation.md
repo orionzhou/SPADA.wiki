@@ -166,4 +166,11 @@ To pull the latest changes in the source code:
     cd /home/msi/zhoup/spada_soft/spada
     git pull
 
+To revert to a previous version of SPADA, you need to have a 'version identifier' (SHA commit hash). For example, to revert to the latest stable release of SPADA:
+
+    cd /home/msi/zhoup/spada_soft/spada
+    git checkout 6cfeb340e9c6312df8adefbca938ae4e41cf2e02
+
+Version histories of SPADA can be found [here](https://github.com/orionzhou/SPADA/commits/master).
+
 Now you can read the [Usage](Usage) page.
