@@ -34,7 +34,11 @@ or
 
     CLUSTAL O(1.1.0) multiple sequence alignment
 
-Suppose you have these ALN files in directory _${DIR_ALN}_, and want the script to generate output files in `${SPADA_HMM_DIR}`, you can run the profile-building script:
+If your alignment file is in a different format, such as "MSF" or "stockholm" file downloaded from Pfam, you can convert it to ALN format using the binary `seqret` in the [EMBOSS package](http://emboss.sourceforge.net/apps/release/6.1/emboss/apps/seqret.html):
+
+    seqret -sformat1 msf -osformat2 aln -sequence PF00538_seed.txt -outseq PF00538.aln
+
+Now suppose you have the ALN file(s) in directory _${DIR_ALN}_, and want the script to generate output files in `${SPADA_HMM_DIR}`:
 
     cd /home/msi/zhoup/spada_soft/spada
     perl build_profile.pl --aln ${DIR_ALN} --hmm ${SPADA_HMM_DIR} --cfg cfg.txt
