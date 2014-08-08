@@ -4,6 +4,7 @@ SPADA is dependent on a list of open source packages:
    * HMMER v3.0 http://hmmer.janelia.org
    * ClustalO v1.1.0 http://www.clustal.org/omega/
    * Augustus v2.6.1 http://bioinf.uni-greifswald.de/augustus/
+   * GNU Parallel http://www.gnu.org/software/parallel/
    * SignalP v4.0 http://www.cbs.dtu.dk/services/SignalP/versions.php
    * GeneWise http://www.ebi.ac.uk/Tools/Wise2/
    * SplicePredictor 2012.8.16 http://brendelgroup.org/bioinformatics2go/SplicePredictor.php 
@@ -72,6 +73,18 @@ Finally, set the `ClustalO` variable in SPADA configuration file to `/home/msi/z
     make
 
 Finally, set the `Augustus` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/augustus`.
+
+### GNP Parallel
+
+    cd /home/msi/zhoup/spada_soft
+    wget http://ftp.gnu.org/gnu/parallel/parallel-latest.tar.bz2
+    tar jxf parallel-latest.tar.bz2
+    cd parallel-2014XXXX
+    ./configure --prefix=/home/msi/zhoup/spada_soft/parallel
+    make
+    make install
+
+Finally, set the `Parallel` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/augustus`.
 
 ### SignalP
 The SignalP (v4.0) package will be sent to you in email after online registration. Suppose the package has been extracted to `spada_soft/signalp-4.0` and licence file placed under the package directory.
