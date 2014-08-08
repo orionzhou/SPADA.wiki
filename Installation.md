@@ -84,7 +84,7 @@ Finally, set the `Augustus` variable in SPADA configuration file to `/home/msi/z
     make
     make install
 
-Finally, set the `Parallel` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/augustus`.
+Finally, set the `Parallel` variable in SPADA configuration file to `/home/msi/zhoup/spada_soft/parallel`.
 
 ### SignalP
 The SignalP (v4.0) package will be sent to you in email after online registration. Suppose the package has been extracted to `spada_soft/signalp-4.0` and licence file placed under the package directory.
