@@ -42,6 +42,8 @@ A sample configuration file **cfg.txt** has also been provided in the program di
     ClustalO = /home/youngn/zhoup/spada_soft/clustalo
     # trimal binary (trimal) should locate in {trimAl}/bin
     trimAl = /home/youngn/zhoup/spada_soft/trimal
+    # GNU Parallel binary (parallel) should locate in {Parallel}/bin
+    Parallel = /home/youngn/zhoup/spada_soft/parallel
     
     ##########  model prediction  ##########
     # gene prediction programs to run, seperated by semicolons
