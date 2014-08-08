@@ -35,40 +35,40 @@ General usage:
 
 A sample configuration file **cfg.txt** has also been provided in the program directory, you need to specify the paths of installed packages:
 
-> ##########  motif mining  ##########
-> # hmmsearch binary (hmmserach) should locate in {HMMER}/bin
-> HMMER = /home/youngn/zhoup/spada_soft/hmmer
-> # ClustalO (clustalo) binary should locate in {ClustalO}/bin
-> ClustalO = /home/youngn/zhoup/spada_soft/clustalo
-> # trimal binary (trimal) should locate in {trimAl}/bin
-> trimAl = /home/youngn/zhoup/spada_soft/trimal
-
-> ##########  model prediction  ##########
-> # gene prediction programs to run, seperated by semicolons
-> # can be overwritten by '-method' command line argument
-> methods = Augustus_evidence;GeneWise_SplicePredictor
-> #methods = Augustus_evidence;GeneWise_SplicePredictor;Augustus_de_novo;GeneMark;GlimmerHMM;GeneID
-
-> # augustus binary (augustus) should locate in {Augustus}/bin
-> # config diretory shold be {Augustus}/config
-> Augustus = /home/youngn/zhoup/spada_soft/augustus
-> # genewise binary (genewise) should locate in {GeneWise}/bin
-> GeneWise = /home/youngn/zhoup/spada_soft/wise2.2.0
-> # SplicePredictor binary (SplicePredictor) should locate in {SplicePredictor}/bin
-> SplicePredictor = /home/youngn/zhoup/spada_soft/GENESEQER
-> # GeneMark binary (gmhmme3) and MOD files (a_thaliana.mod) should locate in {GeneMark}
-> GeneMark = /home/youngn/zhoup/spada_soft/genemark_hmm_euk.linux_64
-> # GlimmerHMM binary (glimmerhmm) should locate in {GlimmerHMM}/bin
-> # training directory locate in {GlimmerHMM}/trained_dir
-> GlimmerHMM = /home/youngn/zhoup/spada_soft/GlimmerHMM
-> # GeneID binary (geneid) should locate in {GeneID}/bin
-> # parameter files should locate in {GeneID}/param
-> GeneID = /home/youngn/zhoup/spada_soft/geneid
-
-> ##########  model evaluation  ##########
-> # signalp script (signalp) should locate in {SignalP}
-> # required if eval_sp is set to 1
-> SignalP = /home/youngn/zhoup/spada_soft/signalp-4.0
+    ##########  motif mining  ##########
+    # hmmsearch binary (hmmserach) should locate in {HMMER}/bin
+    HMMER = /home/youngn/zhoup/spada_soft/hmmer
+    # ClustalO (clustalo) binary should locate in {ClustalO}/bin
+    ClustalO = /home/youngn/zhoup/spada_soft/clustalo
+    # trimal binary (trimal) should locate in {trimAl}/bin
+    trimAl = /home/youngn/zhoup/spada_soft/trimal
+    
+    ##########  model prediction  ##########
+    # gene prediction programs to run, seperated by semicolons
+    # can be overwritten by '-method' command line argument
+    methods = Augustus_evidence;GeneWise_SplicePredictor
+    #methods = Augustus_evidence;GeneWise_SplicePredictor;Augustus_de_novo;GeneMark;GlimmerHMM;GeneID
+    
+    # augustus binary (augustus) should locate in {Augustus}/bin
+    # config diretory shold be {Augustus}/config
+    Augustus = /home/youngn/zhoup/spada_soft/augustus
+    # genewise binary (genewise) should locate in {GeneWise}/bin
+    GeneWise = /home/youngn/zhoup/spada_soft/wise2.2.0
+    # SplicePredictor binary (SplicePredictor) should locate in {SplicePredictor}/bin
+    SplicePredictor = /home/youngn/zhoup/spada_soft/GENESEQER
+    # GeneMark binary (gmhmme3) and MOD files (a_thaliana.mod) should locate in {GeneMark}
+    GeneMark = /home/youngn/zhoup/spada_soft/genemark_hmm_euk.linux_64
+    # GlimmerHMM binary (glimmerhmm) should locate in {GlimmerHMM}/bin
+    # training directory locate in {GlimmerHMM}/trained_dir
+    GlimmerHMM = /home/youngn/zhoup/spada_soft/GlimmerHMM
+    # GeneID binary (geneid) should locate in {GeneID}/bin
+    # parameter files should locate in {GeneID}/param
+    GeneID = /home/youngn/zhoup/spada_soft/geneid
+    
+    ##########  model evaluation  ##########
+    # signalp script (signalp) should locate in {SignalP}
+    # required if eval_sp is set to 1
+    SignalP = /home/youngn/zhoup/spada_soft/signalp-4.0
 
 ## Preparing search HMM profiles
 
