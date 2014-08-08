@@ -1,6 +1,7 @@
 ## Configuration
+General usage:
 
-  zhoup@node1083:misc4 $ $spada/spada.pl -h
+  zhoup@node1083> spada.pl -h
   Usage:
       spada.pl [-help] [options...]
 
