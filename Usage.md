@@ -106,10 +106,10 @@ Two test files are included in the source code distribution:
 
 You can also manually download these files for a given plant genome from [phytozome](ftp://ftp.jgi-psf.org/pub/JGI_data/phytozome/v8.0/) or other websites.
 
-If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN]), you should first run the script `validate_dna_seq.pl` (included in the source code distribution), which replaces all non-standard DNA characters with 'N's:
+If your genome sequence file contains non-standard DNA characters (i.e., [^ATCGN]), you can first run the script `seq.check.pl` (included in the source code distribution), which replaces all non-standard DNA characters with 'N's:
 
     cd /home/msi/zhoup/spada_soft/spada
-    perl validate_dna_seq.pl PATH_ORIGINAL_FASTA -o PATH_VALIDATED_FASTA
+    perl seq.check.pl -i OLD_FASTA -o NEW_FASTA
 
 If your annotation file are not in standard GFF3 format, you should run the script `formatGff.pl` to convert it into SPADA-acceptable GFF3 format:
 
@@ -123,10 +123,13 @@ Go to the source code directory and run the program using test data:
 
     cd /home/msi/zhoup/spada_soft/spada
     perl spada.pl --cfg cfg.txt \
-      --hmm hmm.crp \
       --dir spada.crp.test \
+      --hmm hmm.crp \
       --fas test/01_refseq.fa \
-      --gff test/51_gene.gff
+      --gff test/51_gene.gff \
+      --org Athaliana \
+      --sp \
+      --threads 4
 
 ## Output
  * `${SPADA_OUT_DIR}/31_model_evaluation/61_final.gff`: gene model prediction file in GFF3 format
