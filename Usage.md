@@ -1,35 +1,37 @@
 ## Configuration
-> zhoup@node1083:misc4 $ $spada/spada.pl -h
-> Usage:
->       spada.pl [-help] [options...]
 
->       Options:
->         -h (--help)    brief help message
->         -c (--cfg)     config file
->                          defaut: 'cfg.txt'
->         -d (--dir)     SPADA output directory
->                          defaut: 'spada.crp.test'
->         -p (--hmm)     directory with profile alignments and HMM files
->                          defaut: 'hmm.crp'
->         -f (--fas)     genome sequence (FASTA) file
->                          defaut: 'test/01_refseq.fas'
->         -g (--gff)     gene annotation file (GFF3 format, not required)
->                          defaut: ''
->         -o (--org)     organism: this tells GeneMark / GlimmerHMM / GeneID
->                          which *.mod / training dir / *.param file to use
->                          supported: 'Athaliana', 'Mtruncatula', 'Osativa'
->                          defaut: 'Athaliana'
->         -s (--sp)      if set, predictions without signal peptide are filtered
->                          default: TRUE
->         -e (--evalue)  E-value threshold
->                          default: 0.001
->         -t (--threads) threads (precessors) to use
->                          default: 1
->         -m (--method)  gene prediction programs to run (semicolon-seperated)
->                        supported:
->                          'Augustus_evidence', 'GeneWise_SplicePredictor',
->                          'Augustus_de_novo', 'GeneMark', 'GlimmerHMM', 'GeneID'
->                        default: 'Augustus_evidence;GeneWise_SplicePredictor'
+  zhoup@node1083:misc4 $ $spada/spada.pl -h
+  Usage:
+      spada.pl [-help] [options...]
+
+      Options:
+        -h (--help)    brief help message
+        -c (--cfg)     config file
+                         defaut: 'cfg.txt'
+        -d (--dir)     SPADA output directory
+                         defaut: 'spada.crp.test'
+        -p (--hmm)     directory with profile alignments and HMM files
+                         defaut: 'hmm.crp'
+        -f (--fas)     genome sequence (FASTA) file
+                         defaut: 'test/01_refseq.fas'
+        -g (--gff)     gene annotation file (GFF3 format, not required)
+                         defaut: ''
+        -o (--org)     organism: this tells GeneMark / GlimmerHMM / GeneID
+                         which *.mod / training dir / *.param file to use
+                         supported: 'Athaliana', 'Mtruncatula', 'Osativa'
+                         defaut: 'Athaliana'
+        -s (--sp)      if set, predictions without signal peptide are filtered
+                         default: TRUE
+        -e (--evalue)  E-value threshold
+                         default: 0.001
+        -t (--threads) threads (precessors) to use
+                         default: 1
+        -m (--method)  gene prediction programs to run (semicolon-seperated)
+                       supported:
+                         'Augustus_evidence', 'GeneWise_SplicePredictor',
+                         'Augustus_de_novo', 'GeneMark', 'GlimmerHMM', 'GeneID'
+                       default: 'Augustus_evidence;GeneWise_SplicePredictor'
+
 A sample configuration file **cfg.txt** has been provided in the program directory, you need to specify the paths of installed packages, and in particular, the following variables:
  * `SPADA_SRC_DIR`: SPADA source code directory
  * `SPADA_OUT_DIR`: SPADA output directory
