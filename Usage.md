@@ -33,26 +33,42 @@ General usage:
                          'Augustus_de_novo', 'GeneMark', 'GlimmerHMM', 'GeneID'
                        default: 'Augustus_evidence;GeneWise_SplicePredictor'
 
-A sample configuration file **cfg.txt** has been provided in the program directory, you need to specify the paths of installed packages, and in particular, the following variables:
- * `SPADA_SRC_DIR`: SPADA source code directory
- * `SPADA_OUT_DIR`: SPADA output directory
-   * can be overridden by command line argument `--dir`
- * `SPADA_HMM_DIR`: directory containing profile alignments and HMM files
-   * can be overridden by command line argument `--hmm`
-   * If you are using pre-built CRP profiles, set this to `${SPADA_SRC_DIR}/hmm.crp`; 
-   * If you have just built your own profiles by running `build_profile.pl`, set this to the new (output) directory.
- * `SPADA_FAS`: genome sequence (FASTA) file
-   * can be overridden by command line argument `--fas` (e.g., `--fas test/01_refseq.fa`)
- * `SPADA_GFF`: gene annotation file in GFF3 format (optional)
-  ** can be overridden by command line argument `--gff` (e.g., `--gff test/51_gene.gff`)
- * `SPADA_ORG`: organism to run, this tells `GeneMark`/`GlimmerHMM`/`GeneID` which `*.mod`/`training dir`/`*.param` file to use
-   * default: `Athaliana`
-   * can be overridden by command line argument `--org` (e.g., `--org Mtruncatula`)
- * `evalue`: E-value threshold
-   * default: `0.001`
-   * can be overridden by `--evalue` command line argument (e.g., `--evlaue 0.01`)
- * `method`: gene prediction programs to run, seperated by semicolon(;)
-   * default: `Augustus_evidence;GeneWise_SplicePredictor`
+A sample configuration file **cfg.txt** has also been provided in the program directory, you need to specify the paths of installed packages:
+
+> ##########  motif mining  ##########
+> # hmmsearch binary (hmmserach) should locate in {HMMER}/bin
+> HMMER = /home/youngn/zhoup/spada_soft/hmmer
+> # ClustalO (clustalo) binary should locate in {ClustalO}/bin
+> ClustalO = /home/youngn/zhoup/spada_soft/clustalo
+> # trimal binary (trimal) should locate in {trimAl}/bin
+> trimAl = /home/youngn/zhoup/spada_soft/trimal
+
+> ##########  model prediction  ##########
+> # gene prediction programs to run, seperated by semicolons
+> # can be overwritten by '-method' command line argument
+> methods = Augustus_evidence;GeneWise_SplicePredictor
+> #methods = Augustus_evidence;GeneWise_SplicePredictor;Augustus_de_novo;GeneMark;GlimmerHMM;GeneID
+
+> # augustus binary (augustus) should locate in {Augustus}/bin
+> # config diretory shold be {Augustus}/config
+> Augustus = /home/youngn/zhoup/spada_soft/augustus
+> # genewise binary (genewise) should locate in {GeneWise}/bin
+> GeneWise = /home/youngn/zhoup/spada_soft/wise2.2.0
+> # SplicePredictor binary (SplicePredictor) should locate in {SplicePredictor}/bin
+> SplicePredictor = /home/youngn/zhoup/spada_soft/GENESEQER
+> # GeneMark binary (gmhmme3) and MOD files (a_thaliana.mod) should locate in {GeneMark}
+> GeneMark = /home/youngn/zhoup/spada_soft/genemark_hmm_euk.linux_64
+> # GlimmerHMM binary (glimmerhmm) should locate in {GlimmerHMM}/bin
+> # training directory locate in {GlimmerHMM}/trained_dir
+> GlimmerHMM = /home/youngn/zhoup/spada_soft/GlimmerHMM
+> # GeneID binary (geneid) should locate in {GeneID}/bin
+> # parameter files should locate in {GeneID}/param
+> GeneID = /home/youngn/zhoup/spada_soft/geneid
+
+> ##########  model evaluation  ##########
+> # signalp script (signalp) should locate in {SignalP}
+> # required if eval_sp is set to 1
+> SignalP = /home/youngn/zhoup/spada_soft/signalp-4.0
 
 ## Preparing search HMM profiles
 
